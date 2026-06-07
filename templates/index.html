@@ -1,51 +1,116 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-    <title>VulnScope Scanner</title>
+
+    <title>VulnScope</title>
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
 </head>
 
 <body>
 
-    <h1>🛡️ VulnScope</h1>
+<h1>🛡️ VulnScope</h1>
 
-    <form method="POST">
-        <input
-            type="text"
-            name="target"
-            placeholder="Enter Website"
-            required>
+<form method="POST">
 
-        <button type="submit">Scan</button>
-    </form>
+    <input
+        type="text"
+        name="target"
+        placeholder="Enter Website"
+        required>
 
-    {% if result %}
-    <div class="card">
-        <h2>Target: {{ result.target }}</h2>
+    <br><br>
 
-        <h3>Open Ports</h3>
+    <input
+        type="password"
+        name="password"
+        placeholder="Enter Password"
+        placeholder="Enter Password (Optional)">
 
-        <ul>
-            {% for port in result.ports %}
-                <li>✅ Port {{ port }} is OPEN</li>
-            {% endfor %}
-        </ul>
-    </div>
-    {% endif %}
+    <br><br>
 
-    {% if headers %}
-    <div class="card">
-        <h3>Security Headers</h3>
+    <button type="submit">
+        Scan
+    </button>
 
-        <ul>
-            {% for key, value in headers.items() %}
-                <li>🔹 {{ key }} : {{ value }}</li>
-            {% endfor %}
-        </ul>
-    </div>
-    {% endif %}
+</form>
+
+{% if result %}
+
+<div class="card">
+
+    <h2>Target: {{ result.target }}</h2>
+
+    <h3>Risk Level: {{ risk }}</h3>
+
+    <h3>Password Strength:
+        {{ password_strength }}
+    </h3>
+
+    <h3>Open Ports</h3>
+
+    <ul>
+
+        {% for port in result.ports %}
+
+            <li>
+                ✅ Port {{ port }} is OPEN
+            </li>
+
+        {% endfor %}
+
+    </ul>
+
+</div>
+
+{% endif %}
+
+{% if headers %}
+
+<div class="card">
+
+    <h3>Security Headers</h3>
+
+    <ul>
+
+        {% for key, value in headers.items() %}
+
+            <li>
+                🔹 {{ key }} :
+                {{ value }}
+            </li>
+
+        {% endfor %}
+
+    </ul>
+
+</div>
+
+{% endif %}
+
+<br>
+
+<a href="/download_report">
+
+    <button>
+        Download PDF Report
+    </button>
+
+</a>
+
+<br><br>
+
+<a href="/history">
+
+    <button>
+        View Scan History
+    </button>
+
+</a>
 
 </body>
 </html>
