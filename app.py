@@ -28,21 +28,34 @@ conn.commit()
 
 def scan_ports(target):
 
-    ports = [21, 22, 23, 25, 80, 443]
+    ports = {
+        21: "FTP",
+        22: "SSH",
+        23: "TELNET",
+        25: "SMTP",
+        53: "DNS",
+        80: "HTTP",
+        110: "POP3",
+        443: "HTTPS",
+        3306: "MYSQL"
+    }
 
     open_ports = []
 
-    for port in ports:
+    for port, service in ports.items():
 
-        s = socket.socket(socket.AF_INET,
-                          socket.SOCK_STREAM)
+        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
         s.settimeout(1)
 
         result = s.connect_ex((target, port))
 
         if result == 0:
-            open_ports.append(port)
+
+            open_ports.append({
+                "port": port,
+                "service": service
+            })
 
         s.close()
 
@@ -70,7 +83,6 @@ def check_headers(target):
 
             if header in headers:
                 found_headers[header] = "Present"
-
             else:
                 found_headers[header] = "Missing"
 
