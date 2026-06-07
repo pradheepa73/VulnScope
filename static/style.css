@@ -1,0 +1,43 @@
+body{
+    background:#0f172a;
+    color:white;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    padding-top:50px;
+    margin:0;
+}
+
+h1{
+    color:#38bdf8;
+    font-size:55px;
+}
+
+input{
+    padding:14px;
+    width:320px;
+    border:none;
+    border-radius:10px;
+}
+
+button{
+    padding:14px 24px;
+    background:#38bdf8;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.card{
+    background:#1e293b;
+    width:60%;
+    margin:auto;
+    margin-top:30px;
+    padding:25px;
+    border-radius:15px;
+}
+
+li{
+    list-style:none;
+    margin:10px;
+}
