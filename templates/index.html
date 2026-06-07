@@ -56,13 +56,10 @@
     <ul>
 
         {% for port in result.ports %}
-
-            <li>
-                ✅ Port {{ port }} is OPEN
-            </li>
-
-        {% endfor %}
-
+    <li>
+         ✅ Port {{ port.port }} ({{ port.service }}) is OPEN
+    </li>
+{% endfor %}
     </ul>
 
 </div>
