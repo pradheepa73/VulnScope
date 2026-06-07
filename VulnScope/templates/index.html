@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VulnScope Scanner</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>🛡️ VulnScope</h1>
+
+    <form method="POST">
+        <input
+            type="text"
+            name="target"
+            placeholder="Enter Website"
+            required>
+
+        <button type="submit">Scan</button>
+    </form>
+
+    {% if result %}
+    <div class="card">
+        <h2>Target: {{ result.target }}</h2>
+
+        <h3>Open Ports</h3>
+
+        <ul>
+            {% for port in result.ports %}
+                <li>✅ Port {{ port }} is OPEN</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    {% if headers %}
+    <div class="card">
+        <h3>Security Headers</h3>
+
+        <ul>
+            {% for key, value in headers.items() %}
+                <li>🔹 {{ key }} : {{ value }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+</body>
+</html>
